@@ -1,0 +1,12 @@
+{
+  "name": "通用手机入口",
+  "version": "0.1.0",
+  "status": "build-blocked",
+  "published": false,
+  "targets": [
+    "android-arm64",
+    "iphone-arm64"
+  ],
+  "reason": "GitHub Actions 账户付款／额度问题导致 runner 未启动",
+  "files": []
+}
