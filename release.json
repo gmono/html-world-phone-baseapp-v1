@@ -1,13 +1,13 @@
 {
   "name": "通用手机入口",
   "version": "0.1.0",
-  "status": "android-signed-ios-building",
-  "published": false,
+  "status": "android-released-ios-building",
+  "published": true,
   "targets": [
     "android-arm64",
     "iphone-arm64"
   ],
-  "reason": "Android 完整编译、签名、对齐和包内接口核对通过，iPhone 归档进行中",
+  "reason": "Android 签名安装包已发布，服务端 SHA-256 与本地一致；iPhone 归档进行中",
   "files": [
     {
       "file": "phone-entry-0.1.0-android-arm64.apk",
@@ -27,5 +27,6 @@
   ],
   "sourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
   "runId": 48931307401,
-  "buildUrl": "https://github.com/gmono/html-world-phone-baseapp-v1/actions/runs/48931307401"
+  "buildUrl": "https://github.com/gmono/html-world-phone-baseapp-v1/actions/runs/48931307401",
+  "releaseUrl": "https://github.com/gmono/html-world-phone-baseapp-v1/releases/tag/v0.1.0"
 }
