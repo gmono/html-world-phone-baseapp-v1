@@ -2,7 +2,7 @@
 
 扫码打开局域网或互联网网站；主界面为扫码与后台应用两个图标 Tab，进入网站后全屏显示，连续返回两次回主界面，保留网页会话并可继续进入。网站通过限定的异步接口接入系统通知与生命周期。
 
-[Android 签名安装包已发布](https://github.com/gmono/html-world-phone-baseapp-v1/releases/tag/v0.1.0)，完成完整编译、签名、16 KiB 对齐及包内接口核对，上传后的 SHA-256 与本地一致。iPhone 仍在归档，签名后补充到同一 Release；成品清单以 release.json 为准。
+[Android APK 与 iPhone IPA 已发布](https://github.com/gmono/html-world-phone-baseapp-v1/releases/tag/v0.1.0)。两端完整原生编译通过；APK 完成签名及 16 KiB 对齐，IPA 补齐同源码的 SwiftPM 外壳资源包后签名，原生程序未重新编译。签名、资源与上传后的 SHA-256 均通过核对；成品清单以 release.json 为准。
 
 本公开仓库运行免费标准 GitHub Actions，以专用只读部署密钥从独立私有仓库拉取指定源码提交，在 runner 临时目录构建；这里提交工作流、说明、成品清单与校验文件。应用源码、源码归档、签名证书和口令不进入公开 Git 或 Release。只有仓库 owner 可以按完整 source_ref 手工启动构建。
 

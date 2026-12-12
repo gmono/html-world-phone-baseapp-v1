@@ -1,0 +1,35 @@
+{
+  "file": "phone-entry-0.1.0-iphone-arm64.ipa",
+  "version": "0.1.0",
+  "sourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
+  "bytes": 2133735,
+  "sha256": "a9714b76ee6b9f7125b3753f2faaf5d7e37a707962eadf15771772baf407dce2",
+  "unsignedSha256": "6a398a95ccb7746f641fd2ff85bc4f0b783c567965943f16e07d8fd8d82ee1d2",
+  "bundleIdentifier": "app.radish180.sapodilla7205",
+  "displayName": "通用手机入口",
+  "architecture": "arm64",
+  "minimumOS": "15.0",
+  "registeredDeviceCount": 1,
+  "profileExpiration": "2027-10-13T16:47:18.000Z",
+  "cmsSignatureVerified": true,
+  "codePagesChecked": 1188,
+  "resourceHashesChecked": 18,
+  "materialsUnchanged": true,
+  "physicalDeviceTested": false,
+  "shellResourceBundle": "tauri-plugin-phone-browser_tauri-plugin-phone-browser.bundle",
+  "shellSDKsha256": "83d9cb1971b7a36e802d5586845b327c547384ab862a069316d171a7633d5435",
+  "shellResourcesVerified": true,
+  "packagingCorrection": {
+    "type": "swiftpm-resource-bundle",
+    "ciUnsignedSha256": "f5767f8395bde5e3f5f616ab9a0aca06e313030f9b1865106e40830571a36bea",
+    "resourceSourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
+    "nativeExecutableUnchanged": true,
+    "nativeExecutableSha256": "c489ec279d5e2ed622e29f45d9f35543c60b0cfcf84700976b32b8dd6f1725d0"
+  },
+  "packageChecks": {
+    "shellSDKMatches": true,
+    "notificationProtocolIncluded": true,
+    "sessionMethodsIncluded": true,
+    "shellSDKsha256": "83d9cb1971b7a36e802d5586845b327c547384ab862a069316d171a7633d5435"
+  }
+}
