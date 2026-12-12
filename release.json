@@ -1,12 +1,15 @@
 {
   "name": "通用手机入口",
   "version": "0.1.0",
-  "status": "build-blocked",
+  "status": "building-public-free-ci",
   "published": false,
   "targets": [
     "android-arm64",
     "iphone-arm64"
   ],
-  "reason": "GitHub Actions 账户付款／额度问题导致 runner 未启动",
-  "files": []
+  "reason": "公开标准 CI 编译私有源码，完成核对与签名后发布",
+  "files": [],
+  "sourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
+  "runId": 48931307401,
+  "buildUrl": "https://github.com/gmono/html-world-phone-baseapp-v1/actions/runs/48931307401"
 }
