@@ -1,0 +1,140 @@
+name: 通用手机入口 · 公开 CI
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: 私有源码完整提交 SHA
+        type: string
+        required: true
+env:
+  SOURCE_REPOSITORY: gmono/html-world-phone-baseapp-v1-build
+  SOURCE_COMMIT: ${{ inputs.source_ref }}
+  PIPELINE_COMMIT: ${{ github.sha }}
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: source/phone-baseapp/v1
+jobs:
+  android:
+    if: github.repository == 'gmono/html-world-phone-baseapp-v1' && github.actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      CARGO_PROFILE_RELEASE_DEBUG: 0
+      CARGO_PROFILE_RELEASE_STRIP: debuginfo
+      CARGO_INCREMENTAL: 0
+    steps:
+      - name: 核对源码提交
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: '[[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]'
+      - name: 只读拉取指定私有源码
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ env.SOURCE_COMMIT }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          show-progress: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
+      - name: 发布契约回归
+        run: node --test tests/release.test.cjs
+      - name: 准备 Rust、Android SDK 与原生 CLI
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-linux-android
+          mkdir -p "$RUNNER_TEMP/tauri-cli"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/tauri-cli.tgz" https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.12.0/cargo-tauri-x86_64-unknown-linux-gnu.tgz
+          tar -xzf "$RUNNER_TEMP/tauri-cli.tgz" -C "$RUNNER_TEMP/tauri-cli"
+          chmod +x "$RUNNER_TEMP/tauri-cli/cargo-tauri"
+          echo "$RUNNER_TEMP/tauri-cli" >> "$GITHUB_PATH"
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: phone-entry-android-${{ hashFiles('source/phone-baseapp/v1/src-tauri/Cargo.lock') }}
+      - name: 初始化并完整编译 ARM64 APK
+        run: |
+          ./mobile.sh android init --ci --skip-targets-install
+          ./mobile.sh android build --apk --target aarch64 --ci
+          node release/collect-build.cjs android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-entry-android-arm64
+          path: source/tmp/phone-release/android/
+          if-no-files-found: error
+          retention-days: 14
+  iphone:
+    if: github.repository == 'gmono/html-world-phone-baseapp-v1' && github.actor == github.repository_owner
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+      CARGO_PROFILE_RELEASE_DEBUG: 0
+      CARGO_INCREMENTAL: 0
+    steps:
+      - name: 核对源码提交
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: '[[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]'
+      - name: 只读拉取指定私有源码
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPOSITORY }}
+          ref: ${{ env.SOURCE_COMMIT }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          show-progress: false
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 发布契约回归
+        run: node --test tests/release.test.cjs
+      - name: 准备固定 Xcode 与原生 CLI
+        run: |
+          sudo xcode-select --switch "$DEVELOPER_DIR"
+          xcodebuild -version
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup target add aarch64-apple-ios
+          mkdir -p "$RUNNER_TEMP/tauri-cli"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/tauri-cli.zip" https://github.com/tauri-apps/tauri/releases/download/tauri-cli-v2.12.0/cargo-tauri-x86_64-apple-darwin.zip
+          unzip -q "$RUNNER_TEMP/tauri-cli.zip" -d "$RUNNER_TEMP/tauri-cli"
+          chmod +x "$RUNNER_TEMP/tauri-cli/cargo-tauri"
+          echo "$RUNNER_TEMP/tauri-cli" >> "$GITHUB_PATH"
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: phone-entry-ios-${{ hashFiles('source/phone-baseapp/v1/src-tauri/Cargo.lock') }}
+      - name: 初始化 ASCII 内部名称并完整编译 iPhone 未签名归档
+        run: |
+          node release/collect-build.cjs prepare-ios
+          ./mobile.sh ios init --ci --skip-targets-install
+          ./mobile.sh ios build --ci --target aarch64 --no-sign --archive-only
+          node release/collect-build.cjs ios
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-entry-iphone-arm64-unsigned
+          path: source/tmp/phone-release/ios/
+          if-no-files-found: error
+          retention-days: 14
