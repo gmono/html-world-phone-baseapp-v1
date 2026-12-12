@@ -1,14 +1,30 @@
 {
   "name": "通用手机入口",
   "version": "0.1.0",
-  "status": "building-public-free-ci",
+  "status": "android-signed-ios-building",
   "published": false,
   "targets": [
     "android-arm64",
     "iphone-arm64"
   ],
-  "reason": "公开标准 CI 编译私有源码，完成核对与签名后发布",
-  "files": [],
+  "reason": "Android 完整编译、签名、对齐和包内接口核对通过，iPhone 归档进行中",
+  "files": [
+    {
+      "file": "phone-entry-0.1.0-android-arm64.apk",
+      "version": "0.1.0",
+      "sourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
+      "bytes": 11614709,
+      "sha256": "db9dd6a43d84f8ba0ffe1e7b660218f30f11e4268bdf8164921263326f966967",
+      "unsignedSha256": "f1ae2efe5fef1db885a4300b5c1f7ccdc5769486b763bc44ec1a355da64c28e1",
+      "bundleIdentifier": "app.htmlworld.phonebase",
+      "architecture": "arm64-v8a",
+      "signatureVerified": true,
+      "alignment16KiBVerified": true,
+      "nativePluginIncluded": true,
+      "debuggable": false,
+      "physicalDeviceTested": false
+    }
+  ],
   "sourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
   "runId": 48931307401,
   "buildUrl": "https://github.com/gmono/html-world-phone-baseapp-v1/actions/runs/48931307401"

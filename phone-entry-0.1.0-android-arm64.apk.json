@@ -1,0 +1,15 @@
+{
+  "file": "phone-entry-0.1.0-android-arm64.apk",
+  "version": "0.1.0",
+  "sourceCommit": "f21524a61e802a5d9638bb5b3006401e8838d401",
+  "bytes": 11614709,
+  "sha256": "db9dd6a43d84f8ba0ffe1e7b660218f30f11e4268bdf8164921263326f966967",
+  "unsignedSha256": "f1ae2efe5fef1db885a4300b5c1f7ccdc5769486b763bc44ec1a355da64c28e1",
+  "bundleIdentifier": "app.htmlworld.phonebase",
+  "architecture": "arm64-v8a",
+  "signatureVerified": true,
+  "alignment16KiBVerified": true,
+  "nativePluginIncluded": true,
+  "debuggable": false,
+  "physicalDeviceTested": false
+}
